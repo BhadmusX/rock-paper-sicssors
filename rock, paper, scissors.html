@@ -4,8 +4,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rock Paper Scissors</title>
+    <style>
+    body {
+        background-color: rgb(152, 76, 223);
+        text-align: center;
+        color: black;
+        
+
+    }
+    </style>
 </head>
 <body>
+    <button id="rock">Rock</button>
+<button id="paper">Paper</button>
+<button id="scissors">Scissors</button>
+<div></div>
+
+
     <script>
          let computerScore = 0;
        let humanScore = 0;
@@ -20,64 +35,85 @@
 else 
     return "scissors";
 }
-        
-      
-
-     //human choice 
-    function humanchoice() {
-     let choice = prompt("rock, paper, scissors?");
-     return choice.toLowerCase();
-    }
    
-    //Gameplay
-     let computerinput = getcomputerchoice();
-      let userinput = humanchoice();
-    function playRound(humanchoice, computerchoice) {
-
-        console.log("computer choose: " + computerchoice);
-        console.log("human choice: " + humanchoice);
+    function playRound(humanchoice) {
+        
+        
+     let computerchoice = getcomputerchoice();
+        computer.textContent = "computer choose: " + computerchoice;
+       human.textContent = "human choice: " + humanchoice;
 
       
-
+//round results
 if (computerchoice === humanchoice) {
-  console.log("It's a tie!");
+              round.textContent = "It's a tie!";
 }  else if (computerchoice === "rock" && humanchoice === "scissors") {
         computerScore++;
+        round.textContent = "computer wins"
        } else if (computerchoice === "scissors" && humanchoice === "paper") {
            computerScore++;
-           console.log("Computer wins!");
+          round.textContent = "Computer wins!";
        } else if (computerchoice === "paper" && humanchoice === "rock") {
            computerScore++;
-           console.log("Computer wins!");
+           round.textContent= "Computer wins!";
        } else {
            humanScore++;
-           console.log("You win!");
+          round.textContent = "You win!";
         }
-
-
-      
-        console.log("computer score: " + computerScore);
-       console.log("human score: " + humanScore);
-    }
-
-    playRound(userinput, computerinput);
-      function playGame() {
-        
-        playRound(humanchoice(), getcomputerchoice());
-        playRound(humanchoice(), getcomputerchoice());
-        playRound(humanchoice(), getcomputerchoice());
-        playRound(humanchoice(), getcomputerchoice());
-    }
-
-    playGame();
+           //scores
+           computerscores.textContent= "computer score: " + computerScore;
+           humanScores.textContent = "human score: " + humanScore;
+    //Playround result
     
-    //decleration of score
-    if( computerScore > humanScore ) {
-        console.log("🖥computer won this round")
-    } else if (computerScore === humanScore) {
-        console.log("🪢Its a tie")
-    }else {console.log("👱🏼human won this round")
+    if ( computerScore === 5) {
+        playroundresults.textContent = "computer won this round";
+    } else if (humanScore === 5) {
+        playroundresults.textContent =  "human won this round";
+    }else { playroundresults.textContent = "Its a tie";
     }
+
+   
+       
+    }
+    const div =  document.querySelector("div");
+      const rock = document.querySelector("#rock");
+      const paper = document.querySelector("#paper");
+      const scissors = document.querySelector("#scissors");
+      rock.addEventListener("click", () => {playRound("rock")});
+      paper.addEventListener("click", () => {playRound("paper")});
+      scissors.addEventListener("click", () => {playRound("scissors");});
+      scissors.style.borderRadius = "20px";
+      scissors.style.border = "none";
+
+      paper.style.borderRadius = "20px";
+      paper.style.border = "none";
+
+      rock.style.borderRadius = "20px";
+      rock.style.border = "none";
+      
+
+      //DOM method for displaying results
+     const human = document.createElement("p")
+     div.appendChild(human);
+
+      const computer = document.createElement("p")
+     div.appendChild(computer);
+
+     const round = document.createElement("p")
+     div.appendChild(round);
+
+      const humanScores = document.createElement("p")
+     div.appendChild(humanScores);
+
+      const computerscores = document.createElement("p")
+     div.appendChild(computerscores);
+
+      const playroundresults = document.createElement("p")
+     div.appendChild(playroundresults);
+    
+     
+   
+   
 
 
     </script>
