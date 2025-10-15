@@ -1,27 +1,4 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rock Paper Scissors</title>
-    <style>
-    body {
-        background-color: rgb(152, 76, 223);
-        text-align: center;
-        color: black;
-        
 
-    }
-    </style>
-</head>
-<body>
-    <button id="rock">Rock</button>
-<button id="paper">Paper</button>
-<button id="scissors">Scissors</button>
-<div></div>
-
-
-    <script>
          let computerScore = 0;
        let humanScore = 0;
 
@@ -64,60 +41,73 @@ if (computerchoice === humanchoice) {
            computerscores.textContent= "computer score: " + computerScore;
            humanScores.textContent = "human score: " + humanScore;
     //Playround result
+       if (humanScore === 5 ){ 
+         playroundresults.textContent = "human won";
+       }else if (computerScore === 5 ){
+        playroundresults.textContent = "computer won"
+       }
+       else{
+        playroundresults.textContent = "";
+       }
     
-    if ( computerScore === 5) {
-        playroundresults.textContent = "computer won this round";
-    } else if (humanScore === 5) {
-        playroundresults.textContent =  "human won this round";
-    }else { playroundresults.textContent = "Its a tie";
     }
+    const buttoncontainer = document.querySelector(".buttoncontainer")
+    buttoncontainer.classList.add("buttoncontainer")
+    
+    const divcontainer =  document.querySelector(".divcontainer");
+    divcontainer.classList.add("divcontainer");
 
-   
-       
-    }
-    const div =  document.querySelector("div");
+    const humanside = document.querySelector(".humanside")
+    humanside.classList.add("humanside");
+
+    const computerside = document.querySelector(".computerside")
+    computerside.classList.add("computerside");
+
+
+    const roundresults = document.querySelector(".roundresults");
+    roundresults.classList.add("roundresults");
+
+    const playround = document.querySelector(".playround");
+    playround.classList.add("playround");
+
+     const sides = document.querySelector(".sides");
+    sides.classList.add("sides");
+
+
       const rock = document.querySelector("#rock");
       const paper = document.querySelector("#paper");
       const scissors = document.querySelector("#scissors");
       rock.addEventListener("click", () => {playRound("rock")});
       paper.addEventListener("click", () => {playRound("paper")});
       scissors.addEventListener("click", () => {playRound("scissors");});
-      scissors.style.borderRadius = "20px";
-      scissors.style.border = "none";
+     
+      scissors.classList.add("scissors");
 
-      paper.style.borderRadius = "20px";
-      paper.style.border = "none";
+      paper.classList.add("paper");
 
-      rock.style.borderRadius = "20px";
-      rock.style.border = "none";
+      rock.classList.add("rock");
       
 
       //DOM method for displaying results
      const human = document.createElement("p")
-     div.appendChild(human);
+     humanside.appendChild(human);
+
+     const humanScores = document.createElement("p")
+     humanside.appendChild(humanScores);
+
 
       const computer = document.createElement("p")
-     div.appendChild(computer);
+     computerside.appendChild(computer);
 
      const round = document.createElement("p")
-     div.appendChild(round);
+     roundresults.appendChild(round);
 
-      const humanScores = document.createElement("p")
-     div.appendChild(humanScores);
 
       const computerscores = document.createElement("p")
-     div.appendChild(computerscores);
+     computerside.appendChild(computerscores);
 
       const playroundresults = document.createElement("p")
-     div.appendChild(playroundresults);
-    
-     
-   
-   
+     playround.appendChild(playroundresults);
 
-
-    </script>
-</body>
-</html>
-
-
+     sides.appendChild(humanside);
+     sides.appendChild(computerside)

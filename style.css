@@ -1,0 +1,87 @@
+body {
+        background-color: rgb(152, 76, 223);
+        text-align: center;
+        color: black; 
+        
+    }
+    .container{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        max-width: 400px;
+        max-height: 450px;
+        width: 100%;
+        height: 100vh;
+        border: 2px solid rgb(53, 9, 95);
+        border-radius: 10px;
+        gap: 10px;
+        margin: 40px auto;
+    }
+    .buttoncontainer{
+        margin-top: 20px;
+        width: 320px;
+        height: 60px;
+        display: flex;
+        border: 5px solid rgb(58, 3, 109);
+        gap: 5px;
+        justify-content: center;
+        align-items: center;
+        border-radius: 15px;
+    }
+    
+    .rock,
+    .scissors,
+    .paper{
+    border-radius: 10px;
+    background-color:  rgb(88, 5, 165);
+    border: none;
+    width: 100px;
+    height: 30px;
+    }
+     .rock:hover,
+    .scissors:hover,
+    .paper:hover{
+        background-color: rgb(181, 140, 219);
+    }
+    .divcontainer{
+        max-width: 400px;
+        max-height: 300px;
+        height: 100vh;
+        width: 100%;
+    }
+    .sides{
+       border: 3px solid rgb(58, 3, 109);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: row;
+         gap: 10px;
+         height: 100px ;
+    }
+    .humanside{
+       
+        width: 180px;
+        height: 80px;
+        margin-top: 10px;
+    }
+    .computerside{
+       width: 180px;
+        height: 80px; 
+        margin-top: 10px;
+    }
+    .roundresults{
+        margin-top: 30px;
+         border: 3px solid rgb(58, 3, 109);
+        display: flex;
+        flex-direction: column;
+       align-items: center;
+         gap: 10px;
+    }
+    .playround{
+        margin-top: 30px;
+       border: 3px solid rgb(58, 3, 109);
+        display: flex;
+        align-items: center;
+        flex-direction: column;
+         gap: 10px; 
+    }
