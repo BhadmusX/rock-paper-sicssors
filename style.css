@@ -1,18 +1,21 @@
 body {
         background-color: rgb(152, 76, 223);
         text-align: center;
-        color: black; 
-        
+        color:  rgb(21, 1, 39);
+        font-family: 'Courier New', Courier, monospace;
+       font-size: medium;
+        font-weight: bold;
+
     }
     .container{
         display: flex;
         flex-direction: column;
         align-items: center;
-        max-width: 400px;
+        max-width: 420px;
         max-height: 450px;
         width: 100%;
         height: 100vh;
-        border: 2px solid rgb(53, 9, 95);
+        border: 5px solid rgb(53, 9, 95);
         border-radius: 10px;
         gap: 10px;
         margin: 40px auto;
@@ -56,13 +59,15 @@ body {
         justify-content: center;
         flex-direction: row;
          gap: 10px;
-         height: 100px ;
+         height: 100px;
+         margin-left: 5px;
+         margin-right: 5px;
     }
     .humanside{
-       
         width: 180px;
         height: 80px;
         margin-top: 10px;
+       
     }
     .computerside{
        width: 180px;
@@ -76,6 +81,8 @@ body {
         flex-direction: column;
        align-items: center;
          gap: 10px;
+          margin-left: 5px;
+         margin-right: 5px;
     }
     .playround{
         margin-top: 30px;
@@ -84,4 +91,39 @@ body {
         align-items: center;
         flex-direction: column;
          gap: 10px; 
+          margin-left: 5px;
+         margin-right: 5px;
+    }
+    .rules{
+        border-radius: 10px;
+    background-color:  rgb(88, 5, 165);
+    border: none;
+    width: 100px;
+    height: 30px;
+    }
+    .rules:hover{
+         background-color: rgb(181, 140, 219);
+    }
+    .clearbtn{
+        border-radius: 10px;
+    background-color:  rgb(88, 5, 165);
+    border: none;
+    width: 100px;
+    height: 30px;
+    }
+    .clearbtn:hover{
+         background-color: rgb(181, 140, 219);
+    }
+    .rule{
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 10px
+    }
+    .message{
+        color:  rgb(21, 1, 39);
+        font-family: 'Courier New', Courier, monospace;
+        font-size: large;
+        font-weight: bold;
     }

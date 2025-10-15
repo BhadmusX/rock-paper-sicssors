@@ -13,44 +13,48 @@ else
     return "scissors";
 }
    
-    function playRound(humanchoice) {
-        
-        
-     let computerchoice = getcomputerchoice();
-        computer.textContent = "computer choose: " + computerchoice;
-       human.textContent = "human choice: " + humanchoice;
+   function playRound(humanchoice) {
+    // Stop the game if someone has reached 5 points
+    if (humanScore === 5 || computerScore === 5)
+      {alert("reload the page to start again"); return ;} 
 
-      
-//round results
-if (computerchoice === humanchoice) {
-              round.textContent = "It's a tie!";
-}  else if (computerchoice === "rock" && humanchoice === "scissors") {
+    let computerchoice = getcomputerchoice();
+    computer.textContent = "computer choose: " + computerchoice;
+    human.textContent = "human choice: " + humanchoice;
+
+    // round results
+    if (computerchoice === humanchoice) {
+        round.textContent = "It's a tie!";
+    } else if (computerchoice === "rock" && humanchoice === "scissors") {
         computerScore++;
-        round.textContent = "computer wins"
-       } else if (computerchoice === "scissors" && humanchoice === "paper") {
-           computerScore++;
-          round.textContent = "Computer wins!";
-       } else if (computerchoice === "paper" && humanchoice === "rock") {
-           computerScore++;
-           round.textContent= "Computer wins!";
-       } else {
-           humanScore++;
-          round.textContent = "You win!";
-        }
-           //scores
-           computerscores.textContent= "computer score: " + computerScore;
-           humanScores.textContent = "human score: " + humanScore;
-    //Playround result
-       if (humanScore === 5 ){ 
-         playroundresults.textContent = "human won";
-       }else if (computerScore === 5 ){
-        playroundresults.textContent = "computer won"
-       }
-       else{
-        playroundresults.textContent = "";
-       }
-    
+        round.textContent = "Computer wins!";
+    } else if (computerchoice === "scissors" && humanchoice === "paper") {
+        computerScore++;
+        round.textContent = "Computer wins!";
+    } else if (computerchoice === "paper" && humanchoice === "rock") {
+        computerScore++;
+        round.textContent = "Computer wins!";
+    } else {
+        humanScore++;
+        round.textContent = "You win!";
     }
+
+    computerscores.textContent = "computer score: " + computerScore;
+    humanScores.textContent = "human score: " + humanScore;
+
+    // Playround result
+    if (humanScore === 5) {
+        playroundresults.textContent = "Human won!";
+        
+    } else if (computerScore === 5) {
+        playroundresults.textContent = "Computer won!";
+       
+    } else {
+        playroundresults.textContent = "";
+    }
+}
+
+
     const buttoncontainer = document.querySelector(".buttoncontainer")
     buttoncontainer.classList.add("buttoncontainer")
     
@@ -111,3 +115,27 @@ if (computerchoice === humanchoice) {
 
      sides.appendChild(humanside);
      sides.appendChild(computerside)
+
+     const rule = document.querySelector(".rule")
+
+     const message = document.querySelector(".message");
+
+     const rules = document.createElement("button")
+     rules.classList.add("rules")
+     rules.textContent = "Rules";
+     rules.addEventListener("click", () => {
+      message.textContent = "The game is to be played five times and the final score is to be showed in the final result box";
+      
+     })
+
+      const clearbtn = document.createElement("button")
+     clearbtn.classList.add("clearbtn")
+     clearbtn.textContent = "Clear button";
+     clearbtn.addEventListener("click", () => {
+      message.textContent = "";
+      
+     })
+
+     rule.appendChild(rules)
+     rule.appendChild(clearbtn)
+     
